@@ -2,7 +2,7 @@
 
 An end-to-end MLOps pipeline for forecasting next-day market volatility and identifying anomalies using live equity data (`yfinance`), GitHub Actions CI/CD, Google Cloud Storage (GCS), and FastAPI on Google Cloud Run.
 
-**Live Interactive API (Swagger UI):** [https://volatility-api-b7pjmbi7za-uc.a.run.app](https://volatility-api-b7pjmbi7za-uc.a.run.app)
+**Live Interactive API (Swagger UI):** [https://volatility-api-b7pjmbi7za-uc.a.run.app/docs](https://volatility-api-b7pjmbi7za-uc.a.run.app/docs)
 
 ---
 
@@ -45,10 +45,10 @@ market-volatility-mlops/
 
 ## Live API Usage
 
-* **Health Check:** `curl -s https://volatility-api-b7pjmbi7za-uc.a.run.app`
+* **Health Check:** `curl -s https://volatility-api-b7pjmbi7za-uc.a.run.app/health`
 * **Prediction:** 
   ```bash
-  curl -X POST "https://volatility-api-b7pjmbi7za-uc.a.run.app" \
+  curl -X POST "https://volatility-api-b7pjmbi7za-uc.a.run.app/predict" \
     -H "Content-Type: application/json" \
     -d '{"ticker": "AAPL"}'
   ```
