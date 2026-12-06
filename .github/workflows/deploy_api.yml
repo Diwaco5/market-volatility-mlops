@@ -3,6 +3,7 @@ name: Test & Deploy to Cloud Run
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -23,6 +24,7 @@ jobs:
 
       - uses: google-github-actions/auth@v2
         with:
+          project_id: YOUR-GCP-PROJECT-ID
           workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_EMAIL }}
           project_id: ${{ secrets.GCP_PROJECT_ID }}
@@ -33,5 +35,6 @@ jobs:
           service: volatility-api
           region: us-central1
           source: .
+          flags: '--allow-unauthenticated'
           env_vars: |
             GCS_BUCKET_NAME=${{ secrets.GCS_BUCKET_NAME }}
