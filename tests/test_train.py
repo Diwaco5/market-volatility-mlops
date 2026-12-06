@@ -27,22 +27,22 @@ def _make_mock_ohlcv(rows: int = 80) -> pd.DataFrame:
 
 def test_fetch_market_data_valid_ticker():
     mock_df = _make_mock_ohlcv(60)
-    with patch("src.data_loader.yf.Ticker") as mock_ticker_cls:
-        mock_ticker_cls.return_value.history.return_value = mock_df
-
+    with patch("src.data_loader.yf.download", return_value=mock_df) as mock_download:
         result = fetch_market_data("AAPL", period="60d")
 
         assert isinstance(result, pd.DataFrame)
         assert not result.empty
         assert {"Open", "High", "Low", "Close", "Volume"}.issubset(result.columns)
-        mock_ticker_cls.assert_called_once_with("AAPL")
+        mock_download.assert_called_once_with(
+            "AAPL", period="60d", interval="1d", progress=False
+        )
+
 
 def test_fetch_market_data_raises_on_empty_history():
-    with patch("src.data_loader.yf.Ticker") as mock_ticker_cls:
-        mock_ticker_cls.return_value.history.return_value = pd.DataFrame()
-
+    with patch("src.data_loader.yf.download", return_value=pd.DataFrame()):
         with pytest.raises(ValueError):
             fetch_market_data("INVALID_TICKER", period="60d")
+
 
 def test_train_and_upload_serializes_models_and_uploads_to_gcs(tmp_path, monkeypatch):
     """Verifies end-to-end training, local joblib/metadata creation, and GCS uploads."""
