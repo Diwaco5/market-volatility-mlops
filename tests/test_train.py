@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from src.data_loader import fetch_market_data
-from src.features import FEATURE_COLS, TARGET_COL
+from src.features import FEATURE_COLS
 from src.train import train_and_upload
 
 def _make_mock_ohlcv(rows: int = 80) -> pd.DataFrame:
