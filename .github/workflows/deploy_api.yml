@@ -24,7 +24,7 @@ jobs:
 
       - uses: google-github-actions/auth@v2
         with:
-          project_id: YOUR-GCP-PROJECT-ID
+          project_id: project-cfa862ad-3310-44b6-82d
           workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_EMAIL }}
           project_id: ${{ secrets.GCP_PROJECT_ID }}
